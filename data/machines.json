@@ -4,6 +4,7 @@
     {
       "id": 1,
       "nombre": "Cizalla",
+      "imagen": "imagenes/cizalla.png",
       "piezas": [
         {
           "id": 1,
@@ -23,6 +24,7 @@
     {
       "id": 2,
       "nombre": "Plegadora",
+      "imagen": "imagenes/plegadora.png",
       "piezas": [
         {
           "id": 3,

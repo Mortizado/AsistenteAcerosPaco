@@ -1,0 +1,27 @@
+
+# Entornos virtuales
+.venv/
+.venv312/
+venv/
+
+# Archivos temporales de Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Modelos de inteligencia artificial
+data/voices/
+*.onnx
+
+# Grabaciones y archivos generados durante las pruebas
+data/*.wav
+data/analisis_audio.png
+data/resultados_vad.csv
+
+# Claves y configuración privada
+.env
+.env.*
+!.env.example
+
+# Archivos temporales
+*.log

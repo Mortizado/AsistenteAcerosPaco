@@ -1,2 +1,29 @@
+
+# ==========================================
+# ASISTENTE PACO S.L.
+# Dependencias del proyecto
+# Python 3.12
+# ==========================================
+
+# Interfaz gráfica y máquina de estados
 PySide6
 transitions
+
+# Captura y análisis de audio
+sounddevice
+numpy
+librosa
+matplotlib
+
+# Detección de voz
+silero-vad
+
+# Reconocimiento de voz
+faster-whisper==1.2.1
+av==18.1.0
+
+# Síntesis de voz
+piper-tts==1.8.0
+
+# Inteligencia artificial local
+ollama
