@@ -1,29 +1,33 @@
-
 # ==========================================
-# ASISTENTE PACO S.L.
-# Dependencias del proyecto
-# Python 3.12
+# ASISTENTE PACO S.L. — prototype/ (Hito 2)
+# Python 3.12 recomendado (wheels de faster-whisper/ctranslate2 y piper-tts)
 # ==========================================
 
 # Interfaz gráfica y máquina de estados
-PySide6
-transitions
+PySide6>=6.7
+transitions>=0.9
 
-# Captura y análisis de audio
-sounddevice
-numpy
-librosa
-matplotlib
+# Audio, DSP y espectrograma
+sounddevice>=0.4.6
+numpy>=1.26
+librosa>=0.10
+matplotlib>=3.8          # histogramas de scripts/analyze_latency.py
 
-# Detección de voz
-silero-vad
+# Detección de voz (SileroVAD; EnergyVAD no necesita nada extra)
+silero-vad>=5.1
 
-# Reconocimiento de voz
+# Reconocimiento de voz local
 faster-whisper==1.2.1
-av==18.1.0
+av==18.1.1
 
-# Síntesis de voz
+# Síntesis de voz local
 piper-tts==1.8.0
 
-# Inteligencia artificial local
-ollama
+# Evaluación ASR
+jiwer>=3.0
+
+# LLM: el prototipo habla con Ollama / APIs compatibles con OpenAI por HTTP
+# con la biblioteca estándar; no hace falta SDK. (Se mantienen por el código
+# heredado de principal/.)
+ollama>=0.6.3
+httpx[socks]>=0.27

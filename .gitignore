@@ -22,6 +22,25 @@ data/resultados_vad.csv
 .env
 .env.*
 !.env.example
+.vs
 
 # Archivos temporales
 *.log
+
+data/registros.sqlite3*
+
+data/latencia_voz.csv
+data/histogramas_voz.png
+data/latencia_voz_v2.csv
+data/comparacion_whisper.csv
+data/evaluacion_vad/
+data/corpus/
+data/informes/
+data/umbrales.json
+data/umbrales.json.tmp
+data/pruebas_hito2.txt
+data/activacion_local*.npz
+
+# prototype/ (Hito 2)
+logs/
+data/registros.sqlite3*

@@ -6,6 +6,7 @@ Ejecutar desde la raíz de AsistentePaco:
 Esta primera versión lee un WAV; aún no escucha continuamente ni usa hilos.
 """
 
+from functools import lru_cache
 import math
 import time
 from pathlib import Path
@@ -13,15 +14,18 @@ from pathlib import Path
 from faster_whisper import WhisperModel
 from silero_vad import get_speech_timestamps, load_silero_vad
 
+from .catalogo import list_machines, vocabulario_taller
 from .emma import crear_emma
 from .vad_silero import cargar_audio
 
 
 # Palabras del taller que ayudan al reconocedor a entender el contexto.
+IDIOMA = "es"
+ANCHO_BUSQUEDA = 1  # Comparar con 5 mediante principal.comparar_whisper.
+NOMBRES_TALLER = vocabulario_taller(list_machines())
 VOCABULARIO = (
-    "Aceros Paco, cizalla, plegadora, rodamiento, cuchilla, "
-    "cilindro hidráulico, pieza, despiece, par de apriete, "
-    "incidencia, desgaste, parte de trabajo."
+    f"Hola Paco, Aceros Paco, {NOMBRES_TALLER}, pieza, despiece, par de apriete, "
+    "referencia, repuestos, incidencia, desgaste, parte de trabajo."
 )
 
 
@@ -52,18 +56,39 @@ def transcribir_audio(ruta_audio):
 
     print(f"Silero detectó {len(tramos)} tramo(s) de posible voz.")
 
+    return transcribir_frase(audio.numpy(), filtrar_silencio=True)
+
+
+@lru_cache(maxsize=1)
+def precargar_reconocedor():
+    """Mantener una instancia de Whisper para todos los turnos."""
+    print("Cargando faster-whisper (modelo base)...")
+    # Reutilizar la caché local incluso cuando el equipo está desconectado.
+    import os
+    cache = Path(os.environ.get("HF_HUB_CACHE", Path(os.environ.get("HF_HOME", Path.home()/".cache"/"huggingface"))/"hub"))
+    repo = cache / "models--Systran--faster-whisper-base"
+    referencia = repo / "refs" / "main"
+    if referencia.is_file():
+        carpeta = repo / "snapshots" / referencia.read_text(encoding="utf8").strip()
+        if all((carpeta / f).is_file() for f in ("model.bin", "config.json", "tokenizer.json")):
+            return WhisperModel(str(carpeta), device="cpu", compute_type="int8")
+    return WhisperModel("base", device="cpu", compute_type="int8")
+
+
+def transcribir_frase(muestras, *, filtrar_silencio=False, beam_size=ANCHO_BUSQUEDA):
+    """Convertir una frase mono a 16 kHz en una interpretación EMMA."""
     # Primera prueba en CPU: INT8 consume menos memoria que modelos grandes.
     # La primera ejecución descarga el modelo 'base' si aún no está en caché.
-    print("Cargando faster-whisper (modelo base)...")
-    modelo = WhisperModel("base", device="cpu", compute_type="int8")
+    modelo = precargar_reconocedor()
 
     inicio = time.perf_counter()
     segmentos, _ = modelo.transcribe(
-        audio.numpy(),  # Muestras WAV ya decodificadas a 16 kHz.
-        language="es",  # Idioma fijado para evitar detecciones erróneas.
+        muestras,
+        language=IDIOMA,  # Idioma fijado, incluso para frases muy cortas.
         initial_prompt=VOCABULARIO,
-        beam_size=5,
-        vad_filter=True,  # Un segundo filtrado interno en el reconocedor.
+        hotwords=f"Paco, {NOMBRES_TALLER}, despiece",
+        beam_size=beam_size,
+        vad_filter=filtrar_silencio,
         vad_parameters={"min_silence_duration_ms": 500},
         log_prob_threshold=-1.0,
         no_speech_threshold=0.6,

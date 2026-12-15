@@ -5,14 +5,16 @@ utilizando solamente los datos reales del catálogo del taller.
 """
 
 import json
+import os
+from time import perf_counter
 
-from ollama import chat
+from ollama import ResponseError, chat
 from .voz_salida import hablar
 from .estado_dialogo import EstadoDialogo
 from .catalogo import list_machines
 
 
-MODELO = "qwen3:4b-instruct"
+MODELO = os.getenv("PACO_MODELO_OLLAMA") or "qwen3:4b-instruct"
 estado_dialogo = EstadoDialogo()
 
 # Primera herramienta del dominio: consultar el catálogo existente.
@@ -107,19 +109,7 @@ def main(pregunta=None):
             return
 
 
-    # AQUÍ CONTINÚA TU CÓDIGO ANTERIOR.
-    # Comprobar si el usuario está preguntando por las piezas
-    # de una máquina que ya seleccionó anteriormente.
     texto = pregunta.casefold()
-
-    # Recuperar la máquina confirmada en nuestro estado JSON.
-    maquina_actual = estado_dialogo.confirmados["maquina"]
-
-        # Comprobar si el usuario está preguntando por las piezas
-    # de una máquina que ya seleccionó anteriormente.
-    texto = pregunta.casefold()
-
-    # Recuperar la máquina confirmada en nuestro estado JSON.
     maquina_actual = estado_dialogo.confirmados["maquina"]
 
     # Comprobar si el usuario mencionó explícitamente otra máquina.
@@ -133,18 +123,7 @@ def main(pregunta=None):
     # "¿Qué piezas tiene esa máquina?"
     # "¿Y qué piezas tiene?"
     pide_piezas = any(
-        expresion in texto
-      for expresion in (
-                "qué",
-                "que",
-                "tiene",
-                "cuáles",
-                "cuales",
-                "consultar",
-                "mostrar",
-                "dime",
-                "ver",
-            )
+        palabra in texto for palabra in ("pieza", "componente", "despiece")
     )
 
     # Si la máquina ya está confirmada y no mencionó otra,
@@ -178,28 +157,40 @@ def main(pregunta=None):
             "'qué piezas tiene', utiliza la máquina guardada "
             "en el estado, siempre que no sea null. "
             "Si no existe una máquina seleccionada, pregunta cuál desea consultar. "
+            "Responde en español, de forma breve y apta para leer en voz alta. "
             "No inventes información del catálogo."
         ),
     },
     ]
 
-    print("Consultando a Qwen...")
+    mensajes.append({"role": "user", "content": pregunta})
+
+    print(f"Consultando a {MODELO}...")
+    inicio = perf_counter()
     uso_herramientas = False
 
     # El modelo puede querer consultar máquinas antes de consultar sus piezas.
     # Limitamos los turnos para evitar un bucle indefinido.
     for _ in range(4):
-        respuesta = chat(
-            model=MODELO,
-            messages=mensajes,
-            tools=[listar_maquinas, consultar_piezas],
-            options={"temperature": 0},
-        )
+        try:
+            respuesta = chat(
+                model=MODELO,
+                messages=mensajes,
+                tools=[listar_maquinas, consultar_piezas],
+                think=False,
+                keep_alive="10m",
+                options={"temperature": 0},
+            )
+        except (ConnectionError, ResponseError) as error:
+            print(f"Ollama ({MODELO}): {error}")
+            hablar("No pude consultar el modelo local. Revisa Ollama.")
+            return
 
         llamadas = respuesta.message.tool_calls or []
         if not llamadas:
-            if not uso_herramientas:
-                print("Paco: No pude verificar los datos del catálogo.")
+            print(f"Tiempo de Ollama: {(perf_counter() - inicio) * 1000:.1f} ms")
+            if not uso_herramientas or not (respuesta.message.content or "").strip():
+                hablar("No pude verificar los datos del catálogo.")
             else:
                 hablar(respuesta.message.content)
             return
@@ -223,7 +214,7 @@ def main(pregunta=None):
                     resultado = json.dumps({"error": "Falta el nombre de la máquina"})
                 else:
                     resultado = funcion(maquina)
-                uso_herramientas = True
+                    uso_herramientas = True
             else:
                 resultado = json.dumps({"error": "Argumentos no admitidos"})
 
@@ -237,7 +228,7 @@ def main(pregunta=None):
                 "content": resultado,
             })
 
-    print("Paco: La consulta llegó al límite de pasos permitidos.")
+    hablar("No pude completar la consulta al catálogo.")
 
 
 if __name__ == "__main__":

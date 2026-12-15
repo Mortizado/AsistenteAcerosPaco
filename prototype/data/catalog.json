@@ -1,0 +1,106 @@
+{
+  "_nota": "Datos técnicos SIMULADOS para el prototipo académico. No usar como referencia real de mantenimiento.",
+  "maquinas": [
+    {
+      "id": "cizalla",
+      "nombre": "Cizalla",
+      "alias": ["cizaya", "sizalla", "cisalla", "guillotina", "cisaille"],
+      "modelo": "CZ-3000 hidráulica",
+      "paginas": [
+        {"pagina": 1, "titulo": "Grupo de corte", "archivo": "cizalla_p1.svg"},
+        {"pagina": 2, "titulo": "Transmisión y tope", "archivo": "cizalla_p2.svg"}
+      ],
+      "piezas": [
+        {"id": "ROD-001", "nombre": "Rodamiento", "plural": "Rodamientos", "alias": ["rodamientos", "rulemán", "cojinete", "roulement"],
+         "referencia": "ROD-6205-2RS", "par_apriete_nm": 45, "stock": 4, "plano": {"pagina": 2, "numero": 1},
+         "procedimiento": "Bloquear y etiquetar la máquina. Retirar la cubierta. Extraer el rodamiento con extractor de garras. Montar el nuevo en frío con prensa, nunca a golpes. Apretar el soporte a 45 Nm en cruz."},
+        {"id": "CUC-001", "nombre": "Cuchilla", "plural": "Cuchillas", "alias": ["cuchillas", "hoja de corte", "lame", "cuchiya"],
+         "referencia": "CUC-3000-HSS", "par_apriete_nm": 30, "stock": 2, "plano": {"pagina": 1, "numero": 1},
+         "procedimiento": "Bajar la viga a punto muerto inferior con la bomba parada. Aflojar los tornillos de la cuchilla de los extremos al centro. Limpiar el asiento. Montar y apretar a 30 Nm del centro a los extremos. Ajustar holgura a 0,1 mm por milímetro de chapa."},
+        {"id": "PIS-001", "nombre": "Pisador", "plural": "Pisadores", "alias": ["pisadores", "prensachapa", "presseur"],
+         "referencia": "PIS-CZ-08", "par_apriete_nm": 28, "stock": 6, "plano": {"pagina": 1, "numero": 2},
+         "procedimiento": "Despresurizar el circuito. Desmontar el pisador y revisar la junta. Sustituir si hay fuga. Apretar a 28 Nm."},
+        {"id": "GUI-001", "nombre": "Guía lateral", "plural": "Guías laterales", "alias": ["guía", "guias laterales", "escuadra", "guide"],
+         "referencia": "GUI-CZ-12", "par_apriete_nm": 18, "stock": 3, "plano": {"pagina": 1, "numero": 3},
+         "procedimiento": "Comprobar la escuadra con galga. Aflojar, alinear a 90 grados y apretar a 18 Nm."},
+        {"id": "TOP-001", "nombre": "Tope trasero", "plural": "Topes traseros", "alias": ["tope", "tope de atrás", "butée"],
+         "referencia": "TOP-CZ-750", "par_apriete_nm": 24, "stock": 1, "plano": {"pagina": 2, "numero": 2},
+         "procedimiento": "Llevar el tope a posición de referencia. Revisar el husillo y engrasar. Apretar las fijaciones a 24 Nm y recalibrar el cero."},
+        {"id": "COR-001", "nombre": "Correa", "plural": "Correas", "alias": ["correas", "correa de transmisión", "courroie"],
+         "referencia": "COR-SPA-1250", "par_apriete_nm": 12, "stock": 5, "plano": {"pagina": 2, "numero": 3},
+         "procedimiento": "Destensar el motor. Sustituir el juego completo de correas, nunca una sola. Tensar hasta flecha de 10 mm. Apretar el tensor a 12 Nm."},
+        {"id": "POL-001", "nombre": "Polea", "plural": "Poleas", "alias": ["poleas", "poulie"],
+         "referencia": "POL-SPA-200", "par_apriete_nm": 35, "stock": 0, "plano": {"pagina": 2, "numero": 4},
+         "procedimiento": "Extraer con casquillo cónico. Limpiar el eje. Montar y apretar los prisioneros a 35 Nm."},
+        {"id": "SDT-001", "nombre": "Sensor de tope", "plural": "Sensores de tope", "alias": ["sensor del tope", "final de carrera", "capteur"],
+         "referencia": "SEN-IND-M12", "par_apriete_nm": 4, "stock": 3, "plano": {"pagina": 2, "numero": 5},
+         "procedimiento": "Desconectar el conector M12. Sustituir el sensor manteniendo 2 mm de distancia de detección. Apretar la tuerca a 4 Nm sin pasarse."}
+      ]
+    },
+    {
+      "id": "plegadora",
+      "nombre": "Plegadora",
+      "alias": ["plegadera", "pliegadora", "prensa plegadora", "plieuse", "plegadura"],
+      "modelo": "PL-125 sincronizada",
+      "paginas": [
+        {"pagina": 1, "titulo": "Herramienta y bancada", "archivo": "plegadora_p1.svg"},
+        {"pagina": 2, "titulo": "Grupo hidráulico", "archivo": "plegadora_p2.svg"}
+      ],
+      "piezas": [
+        {"id": "PUN-001", "nombre": "Punzón", "plural": "Punzones", "alias": ["punzones", "punsón", "poinçon"],
+         "referencia": "PUN-88-R08", "par_apriete_nm": 38, "stock": 4, "plano": {"pagina": 1, "numero": 1},
+         "procedimiento": "Bajar el punzón sobre la matriz sin presión. Aflojar los amarres. Retirar lateralmente con guantes. Montar el nuevo y apretar amarres a 38 Nm."},
+        {"id": "MAT-001", "nombre": "Matriz", "plural": "Matrices", "alias": ["matrices", "matris", "matrice"],
+         "referencia": "MAT-V16-88", "par_apriete_nm": 40, "stock": 2, "plano": {"pagina": 1, "numero": 2},
+         "procedimiento": "Limpiar la bancada. Colocar la matriz centrada con la V adecuada al espesor. Apretar los tornillos de fijación a 40 Nm."},
+        {"id": "CIL-001", "nombre": "Cilindro hidráulico", "plural": "Cilindros hidráulicos", "alias": ["cilindro", "pistón", "vérin", "verin"],
+         "referencia": "CIL-PL-125-Y1", "par_apriete_nm": 55, "stock": 1, "plano": {"pagina": 2, "numero": 1},
+         "procedimiento": "Despresurizar y apoyar la viga en calzos. Desconectar latiguillos tapando las bocas. Desmontar y montar con juntas nuevas. Apretar la brida a 55 Nm en cruz. Purgar el aire."},
+        {"id": "VAP-001", "nombre": "Válvula proporcional", "plural": "Válvulas proporcionales", "alias": ["válvula", "valvula", "proporcional", "electroválvula", "vanne"],
+         "referencia": "VAL-PROP-NG6", "par_apriete_nm": 14, "stock": 2, "plano": {"pagina": 2, "numero": 2},
+         "procedimiento": "Despresurizar. Desconectar el conector. Sustituir con juntas tóricas nuevas. Apretar los tornillos del bloque a 14 Nm. Recalibrar el sincronismo Y1 Y2."},
+        {"id": "BOM-001", "nombre": "Bomba hidráulica", "plural": "Bombas hidráulicas", "alias": ["bomba", "pompe"],
+         "referencia": "BOM-ENG-16", "par_apriete_nm": 26, "stock": 1, "plano": {"pagina": 2, "numero": 3},
+         "procedimiento": "Vaciar el depósito. Desacoplar del motor. Montar la nueva con acoplamiento alineado. Apretar a 26 Nm. Llenar y cebar antes de arrancar."},
+        {"id": "FIL-001", "nombre": "Filtro de aceite", "plural": "Filtros de aceite", "alias": ["filtro", "filtros", "filtre"],
+         "referencia": "FIL-HID-10", "par_apriete_nm": 10, "stock": 8, "plano": {"pagina": 2, "numero": 4},
+         "procedimiento": "Con la bomba parada, desenroscar el cartucho. Lubricar la junta del nuevo con aceite limpio. Apretar a mano más un cuarto de vuelta, máximo 10 Nm."},
+        {"id": "SEP-001", "nombre": "Sensor de posición", "plural": "Sensores de posición", "alias": ["regla", "encóder", "encoder", "regla de medición"],
+         "referencia": "SEN-LIN-500", "par_apriete_nm": 5, "stock": 0, "plano": {"pagina": 1, "numero": 3},
+         "procedimiento": "Desconectar el conector. Sustituir la regla sin golpear la cabeza lectora. Apretar a 5 Nm y referenciar ejes."},
+        {"id": "PED-001", "nombre": "Pedal de mando", "plural": "Pedales de mando", "alias": ["pedal", "pedales", "pédale"],
+         "referencia": "PED-3P-SEG", "par_apriete_nm": 9, "stock": 3, "plano": {"pagina": 1, "numero": 4},
+         "procedimiento": "Comprobar las tres posiciones de seguridad. Sustituir el pedal y probar la parada de emergencia antes de trabajar."}
+      ]
+    },
+    {
+      "id": "soldadura",
+      "nombre": "Puesto de Soldadura",
+      "alias": ["soldadura", "soldador", "soldadora", "puesto de soldar", "poste de soudure", "soudure", "la soldadora"],
+      "modelo": "MIG-MAG 350 A",
+      "paginas": [
+        {"pagina": 1, "titulo": "Equipo y antorcha", "archivo": "soldadura_p1.svg"}
+      ],
+      "piezas": [
+        {"id": "ANT-001", "nombre": "Antorcha", "plural": "Antorchas", "alias": ["pistola", "torcha", "torche"],
+         "referencia": "ANT-MB36", "par_apriete_nm": 6, "stock": 2, "plano": {"pagina": 1, "numero": 1},
+         "procedimiento": "Apagar el equipo y cerrar el gas. Desconectar el euroconector. Montar la nueva antorcha y apretar el racor a 6 Nm."},
+        {"id": "BOQ-001", "nombre": "Boquilla", "plural": "Boquillas", "alias": ["boquillas", "tobera", "buse"],
+         "referencia": "BOQ-16-CON", "par_apriete_nm": 2, "stock": 15, "plano": {"pagina": 1, "numero": 2},
+         "procedimiento": "Retirar salpicaduras. Sustituir la boquilla cónica girando a mano. Aplicar spray antiadherente."},
+        {"id": "TUB-001", "nombre": "Tubo de contacto", "plural": "Tubos de contacto", "alias": ["punta de contacto", "tubo", "tube contact"],
+         "referencia": "TUB-M6-10", "par_apriete_nm": 3, "stock": 40, "plano": {"pagina": 1, "numero": 3},
+         "procedimiento": "Elegir el diámetro igual al hilo. Enroscar con llave hasta 3 Nm. Sustituir si el orificio está ovalado."},
+        {"id": "ROA-001", "nombre": "Rodillo de arrastre", "plural": "Rodillos de arrastre", "alias": ["rodillo", "rodillos", "galet"],
+         "referencia": "ROA-V-10", "par_apriete_nm": 8, "stock": 4, "plano": {"pagina": 1, "numero": 4},
+         "procedimiento": "Abrir el devanador. Cambiar el rodillo con la ranura del diámetro de hilo. Apretar el tornillo central a 8 Nm y ajustar presión."},
+        {"id": "MAN-001", "nombre": "Manorreductor", "plural": "Manorreductores", "alias": ["manómetro", "regulador de gas", "manoreductor", "détendeur"],
+         "referencia": "MAN-AR-CO2", "par_apriete_nm": 20, "stock": 1, "plano": {"pagina": 1, "numero": 5},
+         "procedimiento": "Cerrar la botella. Purgar. Sustituir con junta nueva y apretar a 20 Nm. Comprobar fugas con agua jabonosa."},
+        {"id": "PIN-001", "nombre": "Pinza de masa", "plural": "Pinzas de masa", "alias": ["masa", "pinza", "pince de masse"],
+         "referencia": "PIN-500A", "par_apriete_nm": 10, "stock": 3, "plano": {"pagina": 1, "numero": 6},
+         "procedimiento": "Desconectar el cable de masa. Pelar y crimpar el terminal. Apretar a 10 Nm. Limpiar la zona de contacto en la pieza."}
+      ]
+    }
+  ]
+}

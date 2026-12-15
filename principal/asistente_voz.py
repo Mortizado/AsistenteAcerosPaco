@@ -1,8 +1,8 @@
 
 """Asistente Paco: múltiples consultas por voz."""
 
-from .audio_capture import grabar_audio
-from .reconocedor_voz import transcribir_audio
+from .audio_capture import escuchar_frase
+from .reconocedor_voz import transcribir_frase
 from .llm import main as consultar_llm
 from .voz_salida import hablar
 
@@ -11,10 +11,11 @@ def procesar_consulta():
     """Escuchar una orden, reconocerla y responder hablando."""
 
     # 1. Grabar una consulta desde el micrófono.
-    ruta_audio = grabar_audio(8)
+    print("Habla ahora.")
+    frase = escuchar_frase(segundos_espera=8)
 
     # 2. Utilizar Silero y faster-whisper para reconocer la voz.
-    emma = transcribir_audio(ruta_audio)
+    emma = transcribir_frase(frase) if frase is not None else None
 
     if emma is None:
         hablar("No he detectado una orden clara. Inténtalo de nuevo.")

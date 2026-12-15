@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" role="img" aria-label="Despiece Plegadora, página 1">
+<rect width="1200" height="800" fill="#ffffff"/>
+<rect x="10" y="10" width="1180" height="780" fill="none" stroke="#1b2733" stroke-width="3"/>
+<g stroke="#d5dde5" stroke-width="1"><line x1="60" y1="20" x2="60" y2="780"/><line x1="120" y1="20" x2="120" y2="780"/><line x1="180" y1="20" x2="180" y2="780"/><line x1="240" y1="20" x2="240" y2="780"/><line x1="300" y1="20" x2="300" y2="780"/><line x1="360" y1="20" x2="360" y2="780"/><line x1="420" y1="20" x2="420" y2="780"/><line x1="480" y1="20" x2="480" y2="780"/><line x1="540" y1="20" x2="540" y2="780"/><line x1="600" y1="20" x2="600" y2="780"/><line x1="660" y1="20" x2="660" y2="780"/><line x1="720" y1="20" x2="720" y2="780"/><line x1="780" y1="20" x2="780" y2="780"/><line x1="840" y1="20" x2="840" y2="780"/><line x1="900" y1="20" x2="900" y2="780"/><line x1="960" y1="20" x2="960" y2="780"/><line x1="1020" y1="20" x2="1020" y2="780"/><line x1="1080" y1="20" x2="1080" y2="780"/><line x1="1140" y1="20" x2="1140" y2="780"/><line x1="20" y1="60" x2="1180" y2="60"/><line x1="20" y1="120" x2="1180" y2="120"/><line x1="20" y1="180" x2="1180" y2="180"/><line x1="20" y1="240" x2="1180" y2="240"/><line x1="20" y1="300" x2="1180" y2="300"/><line x1="20" y1="360" x2="1180" y2="360"/><line x1="20" y1="420" x2="1180" y2="420"/><line x1="20" y1="480" x2="1180" y2="480"/><line x1="20" y1="540" x2="1180" y2="540"/><line x1="20" y1="600" x2="1180" y2="600"/><line x1="20" y1="660" x2="1180" y2="660"/><line x1="20" y1="720" x2="1180" y2="720"/></g>
+<g fill="#e8eef4" stroke="#33506b" stroke-width="4" stroke-linejoin="round"><rect x="150" y="160" width="560" height="70" rx="6"/><polygon points="380,230 480,230 430,330"/><polygon points="330,420 530,420 530,480 330,480 330,420 400,420 430,380 460,420"/><rect x="150" y="480" width="560" height="70" rx="6"/><rect x="740" y="160" width="24" height="390"/><rect x="380" y="640" width="100" height="40" rx="10"/></g>
+<line x1="430" y1="290" x2="500" y2="200" stroke="#b3261e" stroke-width="2"/><circle cx="430" cy="290" r="5" fill="#b3261e"/><circle cx="500" cy="200" r="22" fill="#ffffff" stroke="#b3261e" stroke-width="3"/><text x="500" y="208" text-anchor="middle" font-size="24" font-weight="700" fill="#b3261e">1</text>
+<line x1="470" y1="455" x2="400" y2="345" stroke="#b3261e" stroke-width="2"/><circle cx="470" cy="455" r="5" fill="#b3261e"/><circle cx="400" cy="345" r="22" fill="#ffffff" stroke="#b3261e" stroke-width="3"/><text x="400" y="353" text-anchor="middle" font-size="24" font-weight="700" fill="#b3261e">2</text>
+<line x1="752" y1="350" x2="822" y2="220" stroke="#b3261e" stroke-width="2"/><circle cx="752" cy="350" r="5" fill="#b3261e"/><circle cx="822" cy="220" r="22" fill="#ffffff" stroke="#b3261e" stroke-width="3"/><text x="822" y="228" text-anchor="middle" font-size="24" font-weight="700" fill="#b3261e">3</text>
+<line x1="430" y1="660" x2="360" y2="570" stroke="#b3261e" stroke-width="2"/><circle cx="430" cy="660" r="5" fill="#b3261e"/><circle cx="360" cy="570" r="22" fill="#ffffff" stroke="#b3261e" stroke-width="3"/><text x="360" y="578" text-anchor="middle" font-size="24" font-weight="700" fill="#b3261e">4</text>
+<rect x="20" y="680" width="1160" height="100" fill="#f7f9fb" stroke="#1b2733" stroke-width="2"/>
+<text x="36" y="718" font-size="28" font-weight="700" fill="#1b2733">Plegadora · PL-125 sincronizada</text>
+<text x="36" y="754" font-size="20" fill="#1b2733">Hoja 1/2 — Herramienta y bancada · Aceros Paco S.L. · datos simulados</text>
+<rect x="970" y="30" width="210" height="190" fill="#ffffff" stroke="#1b2733" stroke-width="2"/>
+<text x="980" y="56" font-size="18" font-weight="700" fill="#1b2733">N.º  Pieza</text>
+<text x="980" y="90" font-size="17" fill="#1b2733"><tspan font-weight="700" fill="#b3261e">1</tspan>  Punzón</text>
+<text x="1006" y="106" font-size="12" fill="#3d4b59">PUN-88-R08 · 38 Nm</text>
+<text x="980" y="126" font-size="17" fill="#1b2733"><tspan font-weight="700" fill="#b3261e">2</tspan>  Matriz</text>
+<text x="1006" y="142" font-size="12" fill="#3d4b59">MAT-V16-88 · 40 Nm</text>
+<text x="980" y="162" font-size="17" fill="#1b2733"><tspan font-weight="700" fill="#b3261e">3</tspan>  Sensor de posición</text>
+<text x="1006" y="178" font-size="12" fill="#3d4b59">SEN-LIN-500 · 5 Nm</text>
+<text x="980" y="198" font-size="17" fill="#1b2733"><tspan font-weight="700" fill="#b3261e">4</tspan>  Pedal de mando</text>
+<text x="1006" y="214" font-size="12" fill="#3d4b59">PED-3P-SEG · 9 Nm</text>
+</svg>

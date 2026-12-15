@@ -1,4 +1,3 @@
-
 {
   "maquinas": [
     {
@@ -9,6 +8,7 @@
         {
           "id": 1,
           "nombre": "Rodamiento",
+          "plural": "Rodamientos",
           "referencia": "ROD-001",
           "par_apriete": 45,
           "repuestos": 4
@@ -16,8 +16,74 @@
         {
           "id": 2,
           "nombre": "Cuchilla",
+          "plural": "Cuchillas",
           "referencia": "CUC-001",
+          "par_apriete": 30,
           "repuestos": 2
+        },
+        {
+          "id": 4,
+          "nombre": "Guía lateral",
+          "plural": "Guías laterales",
+          "referencia": "GUI-001",
+          "par_apriete": 18,
+          "repuestos": 3
+        },
+        {
+          "id": 5,
+          "nombre": "Tope trasero",
+          "plural": "Topes traseros",
+          "referencia": "TOP-001",
+          "par_apriete": 24,
+          "repuestos": 1
+        },
+        {
+          "id": 6,
+          "nombre": "Correa",
+          "plural": "Correas",
+          "referencia": "COR-001",
+          "par_apriete": 12,
+          "repuestos": 5
+        },
+        {
+          "id": 7,
+          "nombre": "Polea",
+          "plural": "Poleas",
+          "referencia": "POL-001",
+          "par_apriete": 35,
+          "repuestos": 0
+        },
+        {
+          "id": 8,
+          "nombre": "Eje",
+          "plural": "Ejes",
+          "referencia": "EJE-001",
+          "par_apriete": 42,
+          "repuestos": 2
+        },
+        {
+          "id": 9,
+          "nombre": "Pisador",
+          "plural": "Pisadores",
+          "referencia": "PIS-001",
+          "par_apriete": 28,
+          "repuestos": 6
+        },
+        {
+          "id": 10,
+          "nombre": "Soporte",
+          "plural": "Soportes",
+          "referencia": "SOP-001",
+          "par_apriete": 20,
+          "repuestos": 7
+        },
+        {
+          "id": 11,
+          "nombre": "Cubierta",
+          "plural": "Cubiertas",
+          "referencia": "CUB-001",
+          "par_apriete": 8,
+          "repuestos": 3
         }
       ]
     },
@@ -29,10 +95,85 @@
         {
           "id": 3,
           "nombre": "Cilindro hidráulico",
+          "plural": "Cilindros hidráulicos",
           "referencia": "CIL-001",
+          "par_apriete": 55,
           "repuestos": 1
+        },
+        {
+          "id": 12,
+          "nombre": "Punzón",
+          "plural": "Punzones",
+          "referencia": "PUN-001",
+          "par_apriete": 38,
+          "repuestos": 4
+        },
+        {
+          "id": 13,
+          "nombre": "Matriz",
+          "plural": "Matrices",
+          "referencia": "MAT-001",
+          "par_apriete": 40,
+          "repuestos": 2
+        },
+        {
+          "id": 14,
+          "nombre": "Bomba hidráulica",
+          "plural": "Bombas hidráulicas",
+          "referencia": "BOM-001",
+          "par_apriete": 26,
+          "repuestos": 2
+        },
+        {
+          "id": 15,
+          "nombre": "Válvula",
+          "plural": "Válvulas",
+          "referencia": "VAL-001",
+          "par_apriete": 14,
+          "repuestos": 5
+        },
+        {
+          "id": 16,
+          "nombre": "Filtro",
+          "plural": "Filtros",
+          "referencia": "FIL-001",
+          "par_apriete": 10,
+          "repuestos": 8
+        },
+        {
+          "id": 17,
+          "nombre": "Pedal",
+          "plural": "Pedales",
+          "referencia": "PED-001",
+          "par_apriete": 9,
+          "repuestos": 3
+        },
+        {
+          "id": 18,
+          "nombre": "Mordaza",
+          "plural": "Mordazas",
+          "referencia": "MOR-001",
+          "par_apriete": 32,
+          "repuestos": 4
+        },
+        {
+          "id": 19,
+          "nombre": "Regla de medición",
+          "plural": "Reglas de medición",
+          "referencia": "REG-001",
+          "par_apriete": 6,
+          "repuestos": 1
+        },
+        {
+          "id": 20,
+          "nombre": "Sensor de posición",
+          "plural": "Sensores de posición",
+          "referencia": "SEN-001",
+          "par_apriete": 5,
+          "repuestos": 0
         }
       ]
     }
-  ]
+  ],
+  "aviso": "Catálogo ficticio de prácticas. Los pares de apriete son simulados y no sirven para mantenimiento real."
 }

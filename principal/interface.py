@@ -15,14 +15,17 @@ from PySide6.QtWidgets import (
     QPushButton,
     QStackedWidget,
     QScrollArea,
-    QFrame
+    QFrame,
+    QComboBox,
+    QCheckBox
 )
 
 from .catalogo import list_machines
 from .interaction_manager import InteractionManager
 from .events import EventBus
-from .emma import crear_emma
+from .emma import crear_emma, evento_voz
 from .modality_component import ModalityComponent
+from .voz_qt import VozQt
 
 
 # Detectar cuando el usuario cambia el tamaño de la ventana.
@@ -32,6 +35,13 @@ class VentanaPrincipal(QWidget):
     def __init__(self):
         super().__init__()
         self.al_redimensionar = None
+        self.al_cerrar = None
+
+    def closeEvent(self, evento):
+        if self.al_cerrar and not self.al_cerrar():
+            evento.ignore()
+            return
+        super().closeEvent(evento)
 
     def resizeEvent(self, evento):
         super().resizeEvent(evento)
@@ -65,7 +75,18 @@ def main():
     diseño.addWidget(titulo)
 
     estado = QLabel("Estado: " + gestor.state)
+    estado.setWordWrap(True)
+    estado.setTextFormat(Qt.PlainText)
+    entendido = QLabel()
+    entendido.setTextFormat(Qt.PlainText)
+    entendido.setWordWrap(True)
+    entendido.setAccessibleName("Última transcripción y confianza")
+    entendido.hide()
+    espectrograma = QLabel()
+    espectrograma.setAccessibleName("Espectrograma de la última frase")
+    espectrograma.hide()
     diseño.addWidget(estado)
+    diseño.addWidget(entendido)
 
     # ---------------- CONTROLES DE ACCESIBILIDAD ----------------
 
@@ -249,7 +270,16 @@ def main():
     boton_audio.setCheckable(True)
     boton_audio.setMinimumHeight(42)
     boton_audio.setAccessibleName("Activar o desactivar audio")
-    fila_modalidades.addWidget(boton_audio)
+    diseño.addWidget(boton_audio)
+
+    selector_vad = QComboBox()
+    selector_vad.setAccessibleName("Detector de actividad de voz")
+    selector_vad.addItem("VAD neuronal (Silero)", "silero")
+    selector_vad.addItem("VAD por energía", "energia")
+    fila_modalidades.addWidget(selector_vad)
+
+    auriculares = QCheckBox("Permitir interrupción con auriculares")
+    auriculares.setAccessibleName("Permitir interrupción de voz con auriculares")
 
     # Botón de gestos: funciona como un segundo interruptor,
     # independiente del estado del botón de audio.
@@ -270,8 +300,7 @@ def main():
     diseño_catalogo.addStretch()
 
     # Actualizar los textos de ambos botones y el indicador inferior.
-    # Por ahora es una simulación visual: todavía NO accede al
-    # micrófono ni a la cámara, ni reconoce voz o movimientos.
+    # El control de gestos se reserva para el siguiente hito.
     def actualizar_modalidades(_=False):
 
         audio_activo = boton_audio.isChecked()
@@ -299,6 +328,7 @@ def main():
     area_maquinas.setWidget(contenedor_maquinas)
 
     # Guardar la primera página en el contenedor de pantallas.
+    diseño.addWidget(auriculares)
     paginas.addWidget(pagina_catalogo)
 
     # ---------------- PÁGINA 2: DETALLES DE LA MÁQUINA ----------------
@@ -326,6 +356,7 @@ def main():
     diseño_detalle.addWidget(nombre_de_pieza)
 
     lista_piezas = QListWidget()
+    lista_piezas.setWordWrap(True)
     lista_piezas.setAccessibleName("Lista de piezas disponibles")
     diseño_detalle.addWidget(lista_piezas)
 
@@ -349,6 +380,8 @@ def main():
     # Guardar la última máquina consultada para redibujar su imagen
     # al cambiar el tamaño de la interfaz.
     maquina_actual = [None]
+    pagina_piezas = [0]
+    por_pagina = 5
 
     # Reorganizar las tarjetas según el ancho disponible y el zoom.
     # Si no caben en horizontal, la imagen aparece encima del botón.
@@ -492,8 +525,25 @@ def main():
     # Recibir los resultados enviados por InteractionManager.
     # La interfaz no busca piezas por sí misma: espera el evento
     # resultado_consulta emitido por el gestor.
-    def mostrar_resultado(datos):
+    def ver_despiece(indice):
+        maquina = maquina_actual[0]
+        piezas = maquina["piezas"]
+        total = max(1, (len(piezas) + por_pagina - 1) // por_pagina)
+        pagina_piezas[0] = min(max(indice, 0), total - 1)
+        inicio = pagina_piezas[0] * por_pagina
+        lista_piezas.clear()
+        nombre_de_pieza.setText(
+            f"Despiece · Página {pagina_piezas[0]+1} de {total} · Datos simulados"
+        )
+        for i, p in enumerate(piezas[inicio:inicio+por_pagina], inicio + 1):
+            par = f"{p['par_apriete']} Nm" if p.get("par_apriete") is not None else "sin par"
+            lista_piezas.addItem(
+                f"{i}. {p['nombre']} · {p.get('referencia', 'sin referencia')} · "
+                f"{par} · Stock: {p.get('repuestos', 'sin dato')}"
+            )
+        pagina_detalle.verticalScrollBar().setValue(0)
 
+    def mostrar_resultado(datos):
         lista_piezas.clear()
 
         machine = datos["machine"]
@@ -512,8 +562,18 @@ def main():
             round(170 * factor)
         )
 
-        for pieza in machine["piezas"]:
-            lista_piezas.addItem(pieza["nombre"])
+        nombre_de_pieza.setText(f"Piezas disponibles ({len(machine['piezas'])}) · Datos simulados")
+        nombre_de_pieza.setWordWrap(True)
+        pagina_piezas[0] = 0
+        seleccion = datos.get("pieza")
+        if datos.get("tarea") == "mostrar_despiece" or seleccion:
+            pos = next((i for i, p in enumerate(machine["piezas"]) if p["nombre"] == seleccion), 0)
+            ver_despiece(pos // por_pagina)
+            if seleccion:
+                lista_piezas.setCurrentRow(pos % por_pagina)
+        else:
+            for pieza in machine["piezas"]:
+                lista_piezas.addItem(pieza["nombre"])
 
         # Abrir detalles solo después de recibir el resultado.
         paginas.setCurrentWidget(pagina_detalle)
@@ -544,9 +604,105 @@ def main():
         # Actualizar el estado de la interfaz.
         estado.setText("Estado: " + gestor.state)
 
+    voz = ModalityComponent("voz", bus)
+    trabajador_voz = None
+    cerrando = False
+
+    def recibir_voz(emma):
+        if trabajador_voz is None or not boton_audio.isChecked():
+            return
+        dato = emma["interpretation"]
+        if dato.get("evento") == "despedida":
+            entendido.clear()
+            entendido.hide()
+        elif dato["text"] and not dato.get("propuesta"):
+            entendido.setText(f"Entendí «{dato['text']}» · Confianza {dato['confidence']:.0%}")
+            entendido.show()
+        if gestor.state == "inactivo" and not emma["interpretation"].get("evento"):
+            voz.solicitar_contexto()
+        voz.enviar_resultado(emma)
+
+    def enviar_respuesta_voz(datos):
+        if trabajador_voz is not None:
+            trabajador_voz.respuestas.put(datos)
+
+    def terminar_voz():
+        nonlocal trabajador_voz
+        voz.enviar_resultado(evento_voz("fin_audio"))
+        entendido.clear()
+        entendido.hide()
+        trabajador_voz.deleteLater()
+        trabajador_voz = None
+        boton_audio.setChecked(False)
+        boton_audio.setEnabled(True)
+        selector_vad.setEnabled(True)
+        auriculares.setEnabled(True)
+        if cerrando:
+            ventana.close()
+
+    def mostrar_espectrograma(imagen):
+        espectrograma.setPixmap(QPixmap.fromImage(imagen).scaled(
+            min(480, max(120, ventana.width() - 40)), 85,
+            Qt.IgnoreAspectRatio, Qt.SmoothTransformation,
+        ))
+        espectrograma.show()
+
+    def cambiar_audio(activo):
+        nonlocal trabajador_voz
+        if activo and trabajador_voz is None:
+            selector_vad.setEnabled(False)
+            auriculares.setEnabled(False)
+            trabajador_voz = VozQt(ventana, selector_vad.currentData(), auriculares.isChecked())
+            trabajador_voz.espectrograma.connect(mostrar_espectrograma)
+            trabajador_voz.interpretacion.connect(recibir_voz)
+            trabajador_voz.mensaje.connect(estado.setText)
+            trabajador_voz.error.connect(estado.setText)
+            trabajador_voz.finished.connect(terminar_voz)
+            estado.setText("Preparando el micrófono…")
+            trabajador_voz.start()
+        elif trabajador_voz is not None and not activo:
+            estado.setText("Audio desactivado.")
+            boton_audio.setEnabled(False)
+            trabajador_voz.requestInterruption()
+
+    def cerrar_audio():
+        nonlocal cerrando
+        if trabajador_voz is None:
+            return True
+        cerrando = True
+        boton_audio.setChecked(False)
+        trabajador_voz.requestInterruption()
+        return False
+
+    ventana.al_cerrar = cerrar_audio
+    def navegar_por_voz(datos):
+        accion = datos["accion"]
+        if accion == "ampliar":
+            cambiar_zoom(25)
+        elif accion == "reducir":
+            cambiar_zoom(-25)
+        elif accion == "anterior" and pagina_piezas[0] == 0:
+            paginas.setCurrentWidget(pagina_catalogo)
+        elif maquina_actual[0] is not None:
+            desde_catalogo = paginas.currentWidget() == pagina_catalogo
+            paginas.setCurrentWidget(pagina_detalle)
+            paso = 1 if accion == "siguiente" else -1
+            ver_despiece(0 if desde_catalogo else pagina_piezas[0] + paso)
+
+    for tecla, accion in (("Alt+Right", "siguiente"), ("Alt+Left", "anterior")):
+        atajo = QShortcut(QKeySequence(tecla), ventana)
+        atajo.activated.connect(lambda a=accion: navegar_por_voz({"accion": a}))
+    bus.suscribir("navegacion_voz", navegar_por_voz)
+    bus.suscribir("respuesta_voz", enviar_respuesta_voz)
+    boton_audio.toggled.connect(cambiar_audio)
+
+    diseño.addWidget(espectrograma)
     ventana.setLayout(diseño)
     aplicar_zoom()
     ventana.show()
+    # El interruptor queda visible también dentro del despiece.
+    if "--sin-audio" not in sys.argv:
+        boton_audio.setChecked(True)
 
     sys.exit(app.exec())
 

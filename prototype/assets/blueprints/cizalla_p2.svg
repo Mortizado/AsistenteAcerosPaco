@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" role="img" aria-label="Despiece Cizalla, página 2">
+<rect width="1200" height="800" fill="#ffffff"/>
+<rect x="10" y="10" width="1180" height="780" fill="none" stroke="#1b2733" stroke-width="3"/>
+<g stroke="#d5dde5" stroke-width="1"><line x1="60" y1="20" x2="60" y2="780"/><line x1="120" y1="20" x2="120" y2="780"/><line x1="180" y1="20" x2="180" y2="780"/><line x1="240" y1="20" x2="240" y2="780"/><line x1="300" y1="20" x2="300" y2="780"/><line x1="360" y1="20" x2="360" y2="780"/><line x1="420" y1="20" x2="420" y2="780"/><line x1="480" y1="20" x2="480" y2="780"/><line x1="540" y1="20" x2="540" y2="780"/><line x1="600" y1="20" x2="600" y2="780"/><line x1="660" y1="20" x2="660" y2="780"/><line x1="720" y1="20" x2="720" y2="780"/><line x1="780" y1="20" x2="780" y2="780"/><line x1="840" y1="20" x2="840" y2="780"/><line x1="900" y1="20" x2="900" y2="780"/><line x1="960" y1="20" x2="960" y2="780"/><line x1="1020" y1="20" x2="1020" y2="780"/><line x1="1080" y1="20" x2="1080" y2="780"/><line x1="1140" y1="20" x2="1140" y2="780"/><line x1="20" y1="60" x2="1180" y2="60"/><line x1="20" y1="120" x2="1180" y2="120"/><line x1="20" y1="180" x2="1180" y2="180"/><line x1="20" y1="240" x2="1180" y2="240"/><line x1="20" y1="300" x2="1180" y2="300"/><line x1="20" y1="360" x2="1180" y2="360"/><line x1="20" y1="420" x2="1180" y2="420"/><line x1="20" y1="480" x2="1180" y2="480"/><line x1="20" y1="540" x2="1180" y2="540"/><line x1="20" y1="600" x2="1180" y2="600"/><line x1="20" y1="660" x2="1180" y2="660"/><line x1="20" y1="720" x2="1180" y2="720"/></g>
+<g fill="#e8eef4" stroke="#33506b" stroke-width="4" stroke-linejoin="round"><circle cx="250" cy="300" r="90"/><circle cx="250" cy="300" r="35"/><circle cx="250" cy="560" r="45"/><path d="M160 300 L205 560 M340 300 L295 560" fill="none" stroke-width="10"/><rect x="420" y="270" width="80" height="60"/><circle cx="460" cy="300" r="22"/><rect x="340" y="290" width="460" height="20"/><rect x="600" y="430" width="200" height="40"/><rect x="780" y="380" width="30" height="140"/><rect x="830" y="420" width="40" height="60" rx="8"/></g>
+<line x1="460" y1="300" x2="530" y2="210" stroke="#b3261e" stroke-width="2"/><circle cx="460" cy="300" r="5" fill="#b3261e"/><circle cx="530" cy="210" r="22" fill="#ffffff" stroke="#b3261e" stroke-width="3"/><text x="530" y="218" text-anchor="middle" font-size="24" font-weight="700" fill="#b3261e">1</text>
+<line x1="700" y1="450" x2="630" y2="340" stroke="#b3261e" stroke-width="2"/><circle cx="700" cy="450" r="5" fill="#b3261e"/><circle cx="630" cy="340" r="22" fill="#ffffff" stroke="#b3261e" stroke-width="3"/><text x="630" y="348" text-anchor="middle" font-size="24" font-weight="700" fill="#b3261e">2</text>
+<line x1="183" y1="430" x2="253" y2="300" stroke="#b3261e" stroke-width="2"/><circle cx="183" cy="430" r="5" fill="#b3261e"/><circle cx="253" cy="300" r="22" fill="#ffffff" stroke="#b3261e" stroke-width="3"/><text x="253" y="308" text-anchor="middle" font-size="24" font-weight="700" fill="#b3261e">3</text>
+<line x1="250" y1="220" x2="180" y2="130" stroke="#b3261e" stroke-width="2"/><circle cx="250" cy="220" r="5" fill="#b3261e"/><circle cx="180" cy="130" r="22" fill="#ffffff" stroke="#b3261e" stroke-width="3"/><text x="180" y="138" text-anchor="middle" font-size="24" font-weight="700" fill="#b3261e">4</text>
+<line x1="850" y1="450" x2="920" y2="340" stroke="#b3261e" stroke-width="2"/><circle cx="850" cy="450" r="5" fill="#b3261e"/><circle cx="920" cy="340" r="22" fill="#ffffff" stroke="#b3261e" stroke-width="3"/><text x="920" y="348" text-anchor="middle" font-size="24" font-weight="700" fill="#b3261e">5</text>
+<rect x="20" y="680" width="1160" height="100" fill="#f7f9fb" stroke="#1b2733" stroke-width="2"/>
+<text x="36" y="718" font-size="28" font-weight="700" fill="#1b2733">Cizalla · CZ-3000 hidráulica</text>
+<text x="36" y="754" font-size="20" fill="#1b2733">Hoja 2/2 — Transmisión y tope · Aceros Paco S.L. · datos simulados</text>
+<rect x="970" y="30" width="210" height="226" fill="#ffffff" stroke="#1b2733" stroke-width="2"/>
+<text x="980" y="56" font-size="18" font-weight="700" fill="#1b2733">N.º  Pieza</text>
+<text x="980" y="90" font-size="17" fill="#1b2733"><tspan font-weight="700" fill="#b3261e">1</tspan>  Rodamiento</text>
+<text x="1006" y="106" font-size="12" fill="#3d4b59">ROD-6205-2RS · 45 Nm</text>
+<text x="980" y="126" font-size="17" fill="#1b2733"><tspan font-weight="700" fill="#b3261e">2</tspan>  Tope trasero</text>
+<text x="1006" y="142" font-size="12" fill="#3d4b59">TOP-CZ-750 · 24 Nm</text>
+<text x="980" y="162" font-size="17" fill="#1b2733"><tspan font-weight="700" fill="#b3261e">3</tspan>  Correa</text>
+<text x="1006" y="178" font-size="12" fill="#3d4b59">COR-SPA-1250 · 12 Nm</text>
+<text x="980" y="198" font-size="17" fill="#1b2733"><tspan font-weight="700" fill="#b3261e">4</tspan>  Polea</text>
+<text x="1006" y="214" font-size="12" fill="#3d4b59">POL-SPA-200 · 35 Nm</text>
+<text x="980" y="234" font-size="17" fill="#1b2733"><tspan font-weight="700" fill="#b3261e">5</tspan>  Sensor de tope</text>
+<text x="1006" y="250" font-size="12" fill="#3d4b59">SEN-IND-M12 · 4 Nm</text>
+</svg>

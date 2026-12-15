@@ -1,58 +1,34 @@
-"""Activación y conversación por voz: «Hola, Paco».
+"""Activación y conversación por voz de Asistente Paco.
 
 Ejecutar desde la raíz del proyecto:
     python -m principal.activacion_paco
 
-Escucha bloques de 5 segundos para reconocer la frase de activación.
-Una vez activado, atiende varias consultas de 8 segundos hasta que el usuario
-se despide. Todavía no es escucha simultánea ni un detector instantáneo.
+El detector acústico filtra el saludo antes de enviar la consulta a Whisper.
 """
 
 import re
 import unicodedata
-import wave
-from pathlib import Path
+from time import perf_counter
 
-import sounddevice as sd
-
-from .audio_capture import grabar_audio
-from .reconocedor_voz import transcribir_audio
-from .llm import main as consultar_llm
-from .voz_salida import hablar
+from .audio_capture import escuchar_frase
+from .emma import evento_voz, crear_emma
+from .wake_word import cargar_detector
+from .calibracion import umbrales
+from .reconocedor_voz import precargar_reconocedor, transcribir_frase
 
 
-# Mantenemos la frecuencia y los 16 bits exigidos en la práctica.
-FRECUENCIA = 16000
-DURACION = 5
-RUTA_PROYECTO = Path(__file__).resolve().parent.parent
-RUTA_AUDIO = RUTA_PROYECTO / "data" / "activacion_prueba.wav"
+PATRON_ACTIVACION = re.compile(
+    r"\b(?:(?:hola|hey|ey|oye)[\s,]+paco|paco[\s,]+ay[uú]dame|ay[uú]dame[\s,]+paco)\b",
+    re.IGNORECASE,
+)
+
 
 # Estas frases cierran la conversación actual y devuelven a Paco al modo de espera.
 FRASES_DESPEDIDA = {
+    "listo", "listo paco", "gracias", "listo gracias", "listo gracias paco",
     "adios", "adios paco", "hasta luego", "hasta luego paco",
     "salir", "terminar", "paco descansa", "gracias paco",
 }
-
-
-def grabar_bloque():
-    """Grabar 5 segundos sin sobrescribir audio_prueba.wav."""
-    RUTA_AUDIO.parent.mkdir(parents=True, exist_ok=True)
-
-    audio = sd.rec(
-        int(FRECUENCIA * DURACION),
-        samplerate=FRECUENCIA,
-        channels=1,
-        dtype="int16",
-    )
-    sd.wait()
-
-    with wave.open(str(RUTA_AUDIO), "wb") as archivo:
-        archivo.setnchannels(1)
-        archivo.setsampwidth(2)  # 2 bytes = 16 bits por muestra.
-        archivo.setframerate(FRECUENCIA)
-        archivo.writeframes(audio.tobytes())
-
-    return RUTA_AUDIO
 
 
 def normalizar_texto(texto):
@@ -63,9 +39,8 @@ def normalizar_texto(texto):
 
 
 def contiene_activacion(texto):
-    """Aceptar 'Hola Paco' u 'Oye Paco', incluso si hay comas."""
-    texto = normalizar_texto(texto)
-    return bool(re.search(r"\b(?:hola|oye)\s+paco\b", texto))
+    """Detectar las frases de activación en texto transcrito."""
+    return PATRON_ACTIVACION.search(unicodedata.normalize("NFC", texto)) is not None
 
 
 def es_despedida(texto):
@@ -74,90 +49,110 @@ def es_despedida(texto):
     return texto in FRASES_DESPEDIDA
 
 
-def atender_conversacion():
-    """Responder varias consultas después de una única activación."""
-    fallos_consecutivos = 0
-
-    while True:
-        # Piper termina la reproducción antes de que grabemos de nuevo.
-        # Esto reduce el riesgo de que Paco escuche su propia respuesta.
-        print("Ahora di tu consulta. Tienes 8 segundos para hablar.")
-        ruta_consulta = grabar_audio(8)
-        emma_consulta = transcribir_audio(ruta_consulta)
-
-        if emma_consulta is None:
-            fallos_consecutivos += 1
-            if fallos_consecutivos >= 2:
-                hablar("No te escucho. Volveré a esperar mi nombre.")
-                return
-            hablar("No he detectado una consulta. ¿Puedes repetirla?")
-            continue
-
-        # EMMA mantiene el texto y la confianza del reconocedor.
-        interpretacion_consulta = emma_consulta.get("interpretation", {})
-        pregunta = interpretacion_consulta.get("text", "").strip()
-        confianza_consulta = interpretacion_consulta.get("confidence", 0.0)
-
-        if not pregunta or confianza_consulta < 0.50:
-            fallos_consecutivos += 1
-            if fallos_consecutivos >= 2:
-                hablar("No logro entenderte. Volveré al modo de espera.")
-                return
-            hablar("No he entendido bien la consulta. Inténtalo de nuevo.")
-            continue
-
-        fallos_consecutivos = 0
-
-        # Al despedirse, Paco deja de atender consultas pero sigue disponible.
-        if es_despedida(pregunta):
-            hablar("Hasta luego. Cuando me necesites, di hola Paco.")
+def escuchar_conversacion(
+    responder, *, cancelado=lambda: False,
+    vad="silero", audio_recibido=None, recoger_interrupcion=None, estado=lambda texto: None,
+):
+    """Compartir la activación y la despedida entre consola e interfaz."""
+    estado("Preparando el reconocimiento en español…")
+    detector = cargar_detector()
+    precargar_reconocedor()
+    aviso = "Micrófono activo · Di «Hola Paco»."
+    minimo, _ = umbrales()
+    activo = False
+    while not cancelado():
+        tiempos = {}
+        # Consumir una sola vez la orden capturada mientras hablaba Paco.
+        pendiente = recoger_interrupcion() if recoger_interrupcion else None
+        if pendiente is not None and activo:
+            frase, tiempos = pendiente
+        else:
+            frase = escuchar_frase(
+                segundos_espera=8 if activo else None, cancelado=cancelado, vad=vad,
+                tiempos=tiempos, detector=None if activo else detector,
+                al_abrir=None if activo else lambda: estado(aviso),
+            )
+        if cancelado():
             return
+        fin_captura = tiempos.get("fin_captura", perf_counter())
+        if not activo:
+            if frase is None or "activacion" not in tiempos:
+                continue
+            saludo, corte, distancia = tiempos.pop("activacion")
+            frase = frase[corte:]
+            estado(f"Activado con «{saludo}». Te escucho.")
+        # Whisper solo recibe la orden, nunca el audio descartado en espera.
+        emma = None
+        if frase is not None and len(frase):
+            estado("Reconociendo lo que dijiste.")
+            emma = transcribir_frase(frase)
+        tiempos.update(fin_captura=fin_captura, fin_transcripcion=perf_counter())
+        if cancelado():
+            return
+        if frase is not None and len(frase) and audio_recibido is not None:
+            audio_recibido(frase)
+        interpretacion = emma["interpretation"] if emma else {}
+        texto = interpretacion.get("text", "")
+        confianza = interpretacion.get("confidence", 0.0)
 
-        print("Consulta enviada a Qwen:", pregunta)
+        if not activo:
+            # La distancia acústica no es una confianza de transcripción.
+            emma = evento_voz("activacion", emma or crear_emma("", "voz", 0.0))
+            emma["interpretation"].update(saludo=saludo, distancia_acustica=distancia)
+            if not texto:
+                tiempos.pop("fin_habla", None)
+        elif confianza >= minimo and es_despedida(texto):
+            emma = evento_voz("despedida", emma)
+        elif not texto.strip():
+            emma = evento_voz("silencio" if frase is None else "sin_reconocimiento", emma)
 
-        # Reutilizamos las herramientas existentes del catálogo.
-        # Por ahora sólo se permiten consultas de lectura.
-        # En tu llm.py, main(pregunta) también reproduce la respuesta con Piper.
-        consultar_llm(pregunta)
-        # NO cerramos el ciclo: volveremos a grabar una consulta nueva.
+        # El gestor decide si vuelve a esperar la palabra de activación.
+        seguir = responder({**emma, "tiempos": tiempos})
+        if seguir is not None:
+            activo = seguir
+
+
+def crear_consola(hablar):
+    """Compartir el gestor de la interfaz sin depender de Qt."""
+    from .events import EventBus
+    from .interaction_manager import InteractionManager
+    from .modality_component import ModalityComponent
+
+    bus = EventBus()
+    gestor = InteractionManager()
+    gestor.conectar_bus(bus)
+    voz = ModalityComponent("voz", bus)
+    respuestas = []
+    bus.suscribir("respuesta_voz", respuestas.append)
+
+    def responder(emma):
+        entrada = emma["interpretation"]
+        voz.enviar_resultado({**emma, "interpretation": {**entrada, "puede_interpretar": True}})
+        respuesta = respuestas.pop()
+        if respuesta.get("interpretar"):
+            try:
+                from .interpretar_voz import interpretar
+                propuesta = interpretar(entrada["text"], respuesta["contexto"],
+                                        respuesta["catalogo"], lambda: False)
+            except ImportError as error:
+                print("Ollama no disponible:", error)
+                propuesta = None
+            nueva = {**entrada, "evento": "consulta", "puede_interpretar": False,
+                     "propuesta": propuesta}
+            voz.enviar_resultado({**emma, "interpretation": nueva})
+            respuesta = respuestas.pop()
+        hablar(respuesta["texto"])
+        return respuesta["seguir"]
+
+    return responder
 
 
 def main():
-    print("=== ACTIVACIÓN POR VOZ DE ASISTENTE PACO ===")
-    print("Di 'Hola, Paco' durante una de las grabaciones.")
-    print("El programa analiza bloques de 5 segundos.")
-    print("Después podrás realizar varias consultas seguidas.")
-    print("Di 'Adiós, Paco' para regresar al modo de espera.")
-    print("Para cerrar el programa, presiona Ctrl+C.\n")
-
+    from .voz_salida import hablar
+    print("Di «Hey Paco», «Hola Paco» o «Ayúdame, Paco». Usa «Adiós Paco» para volver a espera.")
+    print("Para cerrar el programa, presiona Ctrl+C.")
     try:
-        while True:
-            print("Escuchando 5 segundos...")
-            ruta_audio = grabar_bloque()
-
-            # Nuestro reconocedor ya utiliza Silero VAD antes de Whisper.
-            emma = transcribir_audio(ruta_audio)
-            if emma is None:
-                print("Sin voz detectada. Seguimos escuchando.\n")
-                continue
-
-            interpretacion = emma.get("interpretation", {})
-            texto = interpretacion.get("text", "")
-            confianza = interpretacion.get("confidence", 0.0)
-
-            # La palabra clave por sí sola no confirma una acción del taller.
-            if confianza >= 0.50 and contiene_activacion(texto):
-                print("¡Frase de activación reconocida!")
-                hablar("¡Hola! Soy Paco. Te escucho.")
-
-                # Cuando Piper termina de hablar, grabamos la petición siguiente.
-                # Así evitamos que el micrófono capture la propia voz de Paco.
-                atender_conversacion()
-                print("Paco volvió al modo de espera.\n")
-                continue
-
-            print("No se ha dicho 'Hola, Paco'. Seguimos escuchando.\n")
-
+        escuchar_conversacion(crear_consola(hablar), estado=print)
     except KeyboardInterrupt:
         print("\nActivación detenida por el usuario.")
 

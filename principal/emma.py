@@ -29,3 +29,8 @@ def crear_emma(texto, modalidad, confianza):
     return interpretacion
 
 
+def evento_voz(tipo, emma=None):
+    """Etiquetar una interpretación sin modificar la transcripción original."""
+    if emma is None:
+        emma = crear_emma("", "voz", 0.0)
+    return {**emma, "interpretation": {**emma["interpretation"], "evento": tipo}}

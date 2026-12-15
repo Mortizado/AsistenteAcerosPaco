@@ -13,3 +13,12 @@ def search_machine(data,machine_name):
         return maquina
 
   return None
+
+
+def vocabulario_taller(catalogo):
+    """Obtener los nombres para voz sin duplicar el catálogo en los prompts."""
+    nombres = []
+    for maquina in catalogo["maquinas"]:
+        nombres.append(maquina["nombre"])
+        nombres.extend(pieza["nombre"] for pieza in maquina["piezas"])
+    return ", ".join(nombres)

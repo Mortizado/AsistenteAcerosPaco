@@ -1,0 +1,122 @@
+{
+  "_comentario": "Configuración única del prototipo. Las rutas relativas se resuelven desde la carpeta padre de prototype/. Ninguna clave de API va aquí: solo el NOMBRE de la variable de entorno.",
+
+  "paths": {
+    "catalog": "prototype/data/catalog.json",
+    "blueprints_dir": "prototype/assets/blueprints",
+    "system_prompt": "prototype/prompts/system_prompt.txt",
+    "database": "data/registros.sqlite3",
+    "logs_dir": "logs",
+    "latency_log": "logs/latency_metrics.jsonl",
+    "piper_voice": "data/voices/es_ES-davefx-medium.onnx"
+  },
+
+  "confidence": {
+    "c_min": 0.45,
+    "c_max": 0.80
+  },
+
+  "dialogue": {
+    "max_nomatch": 3,
+    "max_noinput": 2,
+    "noinput_timeout_s": 8.0,
+    "session_timeout_s": 20.0,
+    "history_max_messages": 8,
+    "wake_word": {
+      "enabled": true,
+      "phrases": ["paco", "oye paco", "hola paco"],
+      "fuzzy_ratio": 0.8
+    }
+  },
+
+  "llm": {
+    "backend": "ollama",
+    "ollama": {
+      "host": "http://127.0.0.1:11434",
+      "model": "qwen3:4b-instruct",
+      "keep_alive": "30m",
+      "think": false,
+      "num_ctx": 3072
+    },
+    "openai": {
+      "base_url": "https://api.openai.com/v1",
+      "model": "gpt-4o-mini",
+      "api_key_env": "OPENAI_API_KEY"
+    },
+    "temperature": 0.1,
+    "max_tokens": 160,
+    "connect_timeout_s": 3.0,
+    "first_token_timeout_s": 45.0,
+    "total_timeout_s": 60.0
+  },
+
+  "audio": {
+    "sample_rate": 16000,
+    "channels": 1,
+    "dtype": "int16",
+    "block_size": 512,
+    "input_device": null,
+    "output_device": null,
+    "anti_echo_mode": "mute_vad_on_tts",
+    "echo_tail_ms": 250,
+    "spectrogram": {
+      "enabled": true,
+      "n_mels": 40,
+      "n_mfcc": 13,
+      "fps_limit": 30
+    }
+  },
+
+  "vad": {
+    "backend": "silero",
+    "pre_roll_ms": 250,
+    "min_speech_ms": 220,
+    "end_silence_ms": 450,
+    "max_segment_s": 15.0,
+    "barge_in_min_speech_ms": 260,
+    "energy": {
+      "threshold_factor": 3.0,
+      "min_threshold": 0.004,
+      "noise_window_blocks": 40,
+      "hangover_blocks": 3
+    },
+    "silero": {
+      "threshold": 0.5,
+      "neg_threshold": 0.35
+    }
+  },
+
+  "asr": {
+    "model": "base",
+    "device": "cpu",
+    "compute_type": "int8",
+    "language": "es",
+    "beam_size": 1,
+    "no_speech_threshold": 0.6,
+    "log_prob_threshold": -1.0,
+    "repetition_penalty": 1.1,
+    "max_new_tokens": 64,
+    "min_segment_ms": 300,
+    "hallucination_blacklist": [
+      "subtítulos realizados por la comunidad de amara.org",
+      "subtítulos por la comunidad de amara.org",
+      "gracias por ver el video",
+      "gracias por ver",
+      "suscríbete",
+      "música"
+    ]
+  },
+
+  "tts": {
+    "enabled": true,
+    "length_scale": 0.95,
+    "sentence_min_chars": 12,
+    "earcons_volume": 0.35
+  },
+
+  "gui": {
+    "ui_scale_steps": [1.0, 1.25, 1.5, 1.75, 2.0],
+    "base_font_pt": 12,
+    "min_control_px": 32
+  }
+}
