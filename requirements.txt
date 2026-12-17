@@ -25,5 +25,11 @@ av==18.1.0
 # Síntesis de voz
 piper-tts==1.8.0
 
+# Captura de video
+opencv-python
+
+# Reconocimiento de gestos
+mediapipe
+
 # Inteligencia artificial local
 ollama

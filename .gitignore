@@ -15,6 +15,7 @@ data/voices/
 
 # Grabaciones y archivos generados durante las pruebas
 data/*.wav
+data/*.avi
 data/analisis_audio.png
 data/resultados_vad.csv
 
@@ -22,6 +23,7 @@ data/resultados_vad.csv
 .env
 .env.*
 !.env.example
+.vs
 
 # Archivos temporales
 *.log
